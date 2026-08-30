@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - IMO Electronics</title>
+  <link rel="stylesheet" href="styles.css">
+<base target="_blank">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">IMO<span>Electronics</span></a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search products...">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <nav class="nav-links">
+        <button onclick="logout()" id="accountBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> Sign out</button>
+        <span id="userBadge" class="user-badge" style="display:none;"></span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container">
+      <h1>Admin Panel</h1>
+      <p class="subtitle">Manage products, inventory, and store settings</p>
+
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <a href="admin.html" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg> Products</a>
+          <a href="orders_admin.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Orders</a>
+          <a href="customers_admin.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Customers</a>
+          <a href="reports_admin.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Reports</a>
+          <a href="settings_admin.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings</a>
+        </aside>
+
+        <div class="admin-content">
+          <div class="admin-stats" id="adminStats"></div>
+
+          <div class="admin-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <input type="text" id="adminSearch" placeholder="Search products by name or SKU..." oninput="renderAdminProducts()">
+            </div>
+            <button class="btn btn-primary" onclick="openAddProduct()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="5" y2="19"/><line x1="5" x2="19" y1="12" y2="12"/></svg>
+              Add product
+            </button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Product Add/Edit Modal -->
+  <div class="modal-overlay admin-modal" id="productModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeAdminModal()">&times;</button>
+      <div class="modal-body">
+        <h2 id="productModalTitle">Add New Product</h2>
+
+        <!-- Barcode Scanner Section -->
+        <div class="barcode-section">
+          <h4>Scan Barcode</h4>
+          <p>Enter a barcode to auto-fill product details. If the product exists in the database, its details will be loaded automatically.</p>
+          <div class="barcode-input-group">
+            <input type="text" id="barcodeInput" placeholder="Enter barcode..." maxlength="20">
+            <button type="button" onclick="handleBarcodeScan()">Scan</button>
+          </div>
+          <div class="barcode-status" id="barcodeStatus"></div>
+          <div style="margin-top:12px;font-size:12px;color:var(--text-muted);">
+            Demo barcodes: <code>123456789012</code> (Laptop), <code>123456789013</code> (Phone), <code>123456789014</code> (Console)
+          </div>
+        </div>
+
+        <form id="productForm" class="admin-form" style="margin-top:24px;" onsubmit="saveProductForm(event)">
+          <input type="hidden" id="productId">
+
+          <div class="form-group">
+            <label>Product name *</label>
+            <input type="text" id="prodName" required placeholder="e.g. ProBook X1 Ultra">
+          </div>
+
+          <div class="form-group">
+            <label>Brand *</label>
+            <input type="text" id="prodBrand" required placeholder="e.g. TechPro">
+          </div>
+
+          <div class="form-group">
+            <label>Model</label>
+            <input type="text" id="prodModel" placeholder="e.g. TP-X1U-2024">
+          </div>
+
+          <div class="form-group">
+            <label>SKU *</label>
+            <input type="text" id="prodSku" required placeholder="e.g. TP-X1U-001">
+          </div>
+
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="prodCategory" required>
+              <option value="">Select category</option>
+              <option value="laptops">Laptops</option>
+              <option value="smartphones">Smartphones</option>
+              <option value="tablets">Tablets</option>
+              <option value="gaming">Gaming</option>
+              <option value="pc-components">PC Components</option>
+              <option value="accessories">Accessories</option>
+              <option value="networking">Networking</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Price (USD) *</label>
+            <input type="number" id="prodPrice" required min="0" step="0.01" placeholder="1299">
+          </div>
+
+          <div class="form-group">
+            <label>Sale price (optional)</label>
+            <input type="number" id="prodSalePrice" min="0" step="0.01" placeholder="1099">
+          </div>
+
+          <div class="form-group">
+            <label>Availability</label>
+            <select id="prodAvailability">
+              <option value="in-stock">In Stock</option>
+              <option value="low-stock">Low Stock</option>
+              <option value="out-stock">Out of Stock</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Placeholder color</label>
+            <input type="color" id="prodColor" value="#e3f2fd">
+          </div>
+
+          <div class="form-group">
+            <label>Placeholder label</label>
+            <input type="text" id="prodImage" placeholder="e.g. Laptop, Phone, GPU">
+          </div>
+
+          <div class="form-group full">
+            <label>Description</label>
+            <textarea id="prodDesc" placeholder="Enter product description..."></textarea>
+          </div>
+
+          <div class="specs-builder">
+            <h4>General Specifications</h4>
+            <div id="specsContainer">
+              <div class="spec-row">
+                <input type="text" placeholder="Attribute (e.g. Dimensions)" class="spec-key">
+                <input type="text" placeholder="Value (e.g. 35.6 x 24.2 cm)" class="spec-value">
+                <button type="button" onclick="this.parentElement.remove()">Remove</button>
+              </div>
+            </div>
+            <button type="button" class="add-spec-btn" onclick="addSpecRow('specsContainer', 'spec-key', 'spec-value')">+ Add specification</button>
+          </div>
+
+          <div class="specs-builder">
+            <h4>Technical Specifications</h4>
+            <div id="techSpecsContainer">
+              <div class="spec-row">
+                <input type="text" placeholder="Attribute (e.g. CPU)" class="tech-spec-key">
+                <input type="text" placeholder="Value (e.g. Intel Core i7)" class="tech-spec-value">
+                <button type="button" onclick="this.parentElement.remove()">Remove</button>
+              </div>
+            </div>
+            <button type="button" class="add-spec-btn" onclick="addSpecRow('techSpecsContainer', 'tech-spec-key', 'tech-spec-value')">+ Add tech spec</button>
+          </div>
+
+          <div class="form-group full" style="display:flex;gap:12px;justify-content:flex-end;margin-top:16px;">
+            <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:420px;">
+      <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+      <div class="modal-body">
+        <div class="delete-confirm">
+          <h3>Delete Product</h3>
+          <p>Are you sure you want to delete <strong id="deleteProductName">this product</strong>? This action cannot be undone.</p>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            <button class="btn btn-primary" id="confirmDeleteBtn" style="background:var(--danger);">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2024 IMO Electronics. Admin Panel</span>
+        <div class="visits-counter" id="visitsCounter">Site visits: <strong id="visitCount">0</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!checkAdminAccess()) return;
+      renderAdminProducts();
+      updateHeader();
+      updateCartCount();
+      trackVisit();
+    });
+  </script>
+</body>
+</html>
